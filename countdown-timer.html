@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Countdown Timer</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      text-align: center;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      margin-bottom: 28px;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .value {
+      font-size: 52px;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1;
+      min-width: 72px;
+      background: #f9fafb;
+      border: 1px solid #f3f4f6;
+      border-radius: 12px;
+      padding: 16px 12px;
+      transition: all 0.3s ease;
+    }
+
+    .unit-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #d1d5db;
+    }
+
+    .separator {
+      font-size: 40px;
+      font-weight: 300;
+      color: #e5e7eb;
+      line-height: 1;
+      align-self: flex-start;
+      margin-top: 18px;
+    }
+
+    .target-date {
+      font-size: 12px;
+      color: #d1d5db;
+      font-weight: 400;
+    }
+
+    .expired {
+      font-size: 28px;
+      font-weight: 600;
+      color: #111827;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="label">Days until Point Zero Forum</div>
+    <div class="countdown" id="countdown">
+      <div class="unit">
+        <div class="value" id="days">--</div>
+        <div class="unit-label">Days</div>
+      </div>
+      <div class="separator">:</div>
+      <div class="unit">
+        <div class="value" id="hours">--</div>
+        <div class="unit-label">Hours</div>
+      </div>
+      <div class="separator">:</div>
+      <div class="unit">
+        <div class="value" id="minutes">--</div>
+        <div class="unit-label">Min</div>
+      </div>
+      <div class="separator">:</div>
+      <div class="unit">
+        <div class="value" id="seconds">--</div>
+        <div class="unit-label">Sec</div>
+      </div>
+    </div>
+    <div class="target-date">June 23, 2026 · CET</div>
+  </div>
+
+  <script>
+    // Target: June 23, 2026, 00:00:00 CET (UTC+1)
+    const target = new Date('2026-06-23T00:00:00+01:00');
+
+    function pad(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function update() {
+      const now = new Date();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        document.getElementById('countdown').innerHTML = '<div class="expired">🎉 It\'s here!</div>';
+        return;
+      }
+
+      const days    = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours   = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent    = pad(days);
+      document.getElementById('hours').textContent   = pad(hours);
+      document.getElementById('minutes').textContent = pad(minutes);
+      document.getElementById('seconds').textContent = pad(seconds);
+    }
+
+    update();
+    setInterval(update, 1000);
+  </script>
+</body>
+</html>
